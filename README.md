@@ -10,6 +10,14 @@ Give engineers a reproducible, secure GCP lab environment with private networkin
 
 ---
 
+## Execution Order (Lab First → SAIF Second)
+
+1. **Step 1 (This Repo — Infrastructure Lab):** Provision the VPC, GKE Autopilot, KMS, Secret Manager, and Budget Alert here first.
+2. **Step 2 ([`gcp-saif-demo`](https://github.com/arvenugopal/gcp-saif-demo)):** Run the SAIF Security Gateway & Demo (Model Armor, OPA policy gate, PCI-DSS / OWASP LLM / SOX controls, SHA-256 audit log) on top of this lab.
+3. **Step 3 (Teardown):** Run `terraform destroy` in `infra/` when finished.
+
+---
+
 ## Estimated Lab Cost
 
 | Resource | Est. Cost (while running) | Notes |
